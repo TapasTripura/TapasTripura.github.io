@@ -461,3 +461,7 @@ table.data.wrap-head td { padding-left: 6px; padding-right: 6px; }
 :root[data-theme~="dark"] .thrust-art a.art-link:hover svg, :root[data-theme~="dark"] .thrust-art a.art-link:focus-visible svg { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 28px -6px rgba(0,0,0,.55), 0 30px 54px -16px rgba(238,107,102,.28); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme~="light"]) .thrust-art a.art-link:hover svg, :root:not([data-theme~="light"]) .thrust-art a.art-link:focus-visible svg { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 28px -6px rgba(0,0,0,.55), 0 30px 54px -16px rgba(238,107,102,.28); } }
 @media (prefers-reduced-motion: reduce) { .thrust-art svg { transition: border-color .2s ease, box-shadow .2s ease; } .thrust-art a.art-link:hover svg, .thrust-art a.art-link:focus-visible svg { transform: none; } }
+
+/* Layout fixes: phone overflow from wide tables, and a nav that shows every tab */
+.table-wrap { position: relative; }
+@media (max-width: 600px) { nav.main { overflow: visible; } nav.main ul { flex-wrap: wrap; row-gap: 0; } }

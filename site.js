@@ -86,12 +86,46 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   const tl = { journal: 'journal article', conference: 'conference paper', chapter: 'book chapter', submitted: 'submitted manuscript' };
 
   const GH = '<svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  function bib(p) {
+    const names = p.a.split(/,\s*/).map(function (n) { n = n.replace(/^N\. N$/, 'N. Navaneeth'); const m = n.match(/^((?:[A-Z]\.\s?)+)\s*(.+)$/); return m ? m[2] + ', ' + m[1].trim() : n; });
+    const tex = function (s) { return String(s).replace(/&/g, '\\&'); };
+    const yr = typeof p.y === 'number' ? String(p.y) : '';
+    const word = (p.ti.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 3 && !/^(with|from|toward|towards|using|data|for|and|the)$/.test(w); })[0]) || 'paper';
+    const key = names[0].split(',')[0].replace(/[^A-Za-z]/g, '').toLowerCase() + (yr || 'submitted') + word;
+    const f = []; const add = function (k, v) { if (v) f.push('  ' + k + ' = {' + v + '},'); };
+    let kind = 'misc';
+    add('author', tex(names.join(' and ')));
+    add('title', '{' + tex(p.ti) + '}');
+    if (p.t === 'journal') {
+      kind = 'article';
+      add('journal', tex(p.v.split(/,\s*/)[0]));
+      add('year', yr);
+      add('volume', (p.v.match(/vol\.\s*([\w-]+)/) || [])[1]);
+      add('number', (p.v.match(/no\.\s*([\w-]+)/) || [])[1]);
+      add('pages', (p.v.match(/,\s*(\d{4,6}|\d+[–-]\d+)\s*$/) || [])[1]);
+    } else if (p.t === 'conference') {
+      kind = 'inproceedings';
+      add('booktitle', tex(p.v));
+      add('year', yr);
+    } else {
+      kind = p.t === 'submitted' ? 'unpublished' : 'misc';
+      add('note', tex(p.v));
+      add('year', yr);
+    }
+    add('doi', p.d);
+    return '@' + kind + '{' + key + ',\n' + f.join('\n').replace(/,$/, '') + '\n}';
+  }
+  function citePanel(p) {
+    return '<div class="abs" id="cite-' + P.indexOf(p) + '" role="region" aria-label="BibTeX citation"><div class="abs-in"><pre class="bib">' + esc(bib(p)) + '</pre><button type="button" class="bib-copy">Copy BibTeX</button></div></div>';
+  }
+
   function ext(p) {
     const doi = p.d ? '<a class="chip chip-doi" href="https://doi.org/' + p.d + '" target="_blank" rel="noopener" title="Open the paper"><span class="k">DOI</span>' + esc(p.d) + '</a>' : '';
     const code = p.c.map(function (r) { return '<a class="chip chip-code" href="https://github.com/' + (r.indexOf('/') < 0 ? 'TapasTripura/' : '') + r + '" target="_blank" rel="noopener" title="Open the code on GitHub">' + GH + '<span class="k">Code</span>' + esc(r.split('/').pop().split('---')[0]) + '</a>'; }).join('');
     const ab = (window.ABSTRACTS || {})[p.d || p.ti];
     const abs = ab ? '<button type="button" class="chip chip-abs" aria-expanded="false" aria-controls="abs-' + P.indexOf(p) + '" title="Show the abstract"><span class="k">ABS</span><svg class="cv" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '';
-    return (doi || code || abs) ? '<span class="ext">' + doi + code + abs + '</span>' : '';
+    const cite = '<button type="button" class="chip chip-abs chip-cite" aria-expanded="false" aria-controls="cite-' + P.indexOf(p) + '" title="Show the BibTeX citation"><span class="k">Cite</span><svg class="cv" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    return '<span class="ext">' + doi + code + abs + cite + '</span>';
   }
 
   const ABBR = [['Computer Methods in Applied Mechanics and Engineering', 'CMAME'], ['Computer Physics Communications', 'CPC'], ['Mechanical Systems and Signal Processing', 'MSSP'], ['Probabilistic Engineering Mechanics', 'PEM'], ['Control Engineering Practice', 'CEP'], ['Engineering Applications of Artificial Intelligence', 'EAAI'], ['Computers & Structures', 'C&S'], ['Computer Methods and Programs in Biomedicine', 'CMPB'], ['Process Safety and Environmental Protection', 'PSEP'], ['Reliability Engineering & System Safety', 'RESS'], ['Physica D', 'Physica D'], ['Applied Mathematical Modelling', 'AMM'], ['Journal of Engineering Mechanics', 'JEM'], ['Structural Health Monitoring', 'SHM'], ['Journal of Vibration and Acoustics', 'JVA'], ['Journal of Sound and Vibration', 'JSV'], ['Applied Mechanics Reviews', 'AMR']];
@@ -134,9 +168,9 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
   function panel(p) {
     const ab = (window.ABSTRACTS || {})[p.d || p.ti];
-    if (!ab) return '';
+    if (!ab) return citePanel(p);
     const more = (ab.c && p.d) ? '<a class="abs-more" href="https://doi.org/' + p.d + '" target="_blank" rel="noopener">Read the full abstract</a>' : '';
-    return '<div class="abs" id="abs-' + P.indexOf(p) + '" role="region" aria-label="Abstract"><div class="abs-in"><p>' + esc(ab.t) + '</p>' + more + '</div></div>';
+    return '<div class="abs" id="abs-' + P.indexOf(p) + '" role="region" aria-label="Abstract"><div class="abs-in"><p>' + esc(ab.t) + '</p>' + more + '</div></div>' + citePanel(p);
   }
 
   function render() {
@@ -195,6 +229,15 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     });
   }
 })();
+
+/* ---------- Copy BibTeX ---------- */
+document.addEventListener('click', function (e) {
+  const b = e.target.closest('.bib-copy'); if (!b) return;
+  const pre = b.parentNode.querySelector('.bib');
+  const pick = function () { const r = document.createRange(); r.selectNodeContents(pre); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const done = function () { const t = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = t; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(done, pick); else pick();
+});
 
 /* ---------- Framework gallery ---------- */
 (function () {

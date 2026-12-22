@@ -450,3 +450,12 @@ table.data.wrap-head td { padding-left: 6px; padding-right: 6px; }
 /* Publication titles: a quiet underline, carnelian on hover */
 .pubs li.pub a:not([class]) { text-decoration-color: color-mix(in srgb, currentColor 28%, transparent); }
 .pubs li.pub a:not([class]):hover { text-decoration-color: var(--teal); }
+
+/* Research page: floating thrust tiles */
+.thrust-art a.art-link { display: block; max-width: 200px; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.thrust-art svg { transition: transform .6s cubic-bezier(.22,.7,.2,1), box-shadow .6s cubic-bezier(.22,.7,.2,1), border-color .4s ease; will-change: transform; }
+.thrust-art a.art-link:hover svg, .thrust-art a.art-link:focus-visible svg { transform: translateY(-10px); border-color: var(--teal); box-shadow: 0 2px 4px rgba(17,32,61,.06), 0 12px 24px -6px rgba(17,32,61,.18), 0 30px 50px -16px rgba(179,27,27,.22); }
+.thrust-art a.art-link:active svg { transform: translateY(-5px); transition-duration: .15s; }
+:root[data-theme~="dark"] .thrust-art a.art-link:hover svg, :root[data-theme~="dark"] .thrust-art a.art-link:focus-visible svg { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 28px -6px rgba(0,0,0,.55), 0 30px 54px -16px rgba(238,107,102,.28); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme~="light"]) .thrust-art a.art-link:hover svg, :root:not([data-theme~="light"]) .thrust-art a.art-link:focus-visible svg { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 28px -6px rgba(0,0,0,.55), 0 30px 54px -16px rgba(238,107,102,.28); } }
+@media (prefers-reduced-motion: reduce) { .thrust-art svg { transition: border-color .2s ease, box-shadow .2s ease; } .thrust-art a.art-link:hover svg, .thrust-art a.art-link:focus-visible svg { transform: none; } }

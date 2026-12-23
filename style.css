@@ -479,3 +479,6 @@ table.data.wrap-head td { padding-left: 6px; padding-right: 6px; }
   .pubs .thumb.real:hover img { transform: scale(2.3); transition-delay: .12s; box-shadow: 0 2px 6px rgba(17,32,61,.12), 0 18px 40px -8px rgba(17,32,61,.35); }
 }
 @media (prefers-reduced-motion: reduce) { .pubs .thumb.real img { transition: none; } }
+
+/* Thrust tiles: one common shape (the drawing is centred inside) */
+.thrust-art svg { aspect-ratio: 200 / 352; }

@@ -470,3 +470,12 @@ table.data.wrap-head td { padding-left: 6px; padding-right: 6px; }
 .pubs .abs-in pre.bib { margin: 12px 0 0; padding: 12px 14px; background: var(--surface); border-left: 3px solid var(--ink); border-radius: 0 8px 8px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; line-height: 1.55; white-space: pre; overflow-x: auto; color: var(--ink); }
 .pubs .bib-copy { margin-top: 8px; padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--ink) 35%, var(--line)); border-radius: 999px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .pubs .bib-copy:hover, .pubs .bib-copy:focus-visible { background: var(--ink); color: var(--paper); }
+
+/* Thumbnail hover preview (mouse devices only): enlarge the figure in place, no link */
+@media (hover: hover) and (pointer: fine) {
+  .pubs .thumb.real { overflow: visible; }
+  .pubs .thumb.real img { position: relative; background: #fff; border-radius: 6px; transform-origin: 0 0; transition: transform .35s cubic-bezier(.22,.7,.2,1), box-shadow .35s ease; }
+  .pubs .thumb.real:hover { z-index: 30; }
+  .pubs .thumb.real:hover img { transform: scale(2.3); transition-delay: .12s; box-shadow: 0 2px 6px rgba(17,32,61,.12), 0 18px 40px -8px rgba(17,32,61,.35); }
+}
+@media (prefers-reduced-motion: reduce) { .pubs .thumb.real img { transition: none; } }

@@ -204,19 +204,19 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   if (hasList) render();
 
   const TILES = {
-    '10.1016/j.cma.2022.115783': { n: 'Wavelet neural operator', l: 'Learns the map from PDE parameters to solutions, with wavelets capturing fine local detail.', h: 'neural-operators.html#wavelet-neural-operator-wno' },
-    '10.1016/j.cpc.2025.109882': { n: 'Neural combinatorial WNO', l: 'A scientific foundation model that learns many PDEs at once without forgetting and adapts to unseen ones.', h: 'neural-operators.html#neural-combinatorial-wno-ncwno' },
-    '10.1016/j.cmpb.2023.107436': { n: 'WNO elastography', l: 'Maps measured tissue displacement to elastic properties, to locate and quantify tumors.', h: 'neural-operators.html#elastography' },
-    '10.1016/j.ymssp.2022.109939': { n: 'Stochastic systems discovery', l: 'Finds interpretable drift and diffusion terms of stochastic systems from noisy, output-only data.', h: 'discovering-physics.html#stochastic-systems-discovery' },
-    '10.1016/j.ymssp.2024.111737': { n: 'Bayesian Lagrangian discovery', l: 'Discovers an interpretable Lagrangian directly from data, with uncertainty on every identified term.', h: 'discovering-physics.html#lagrangian-discovery' },
-    '10.1016/j.ymssp.2026.114226': { n: 'MAP-TD', l: 'Reinforcement learning that plans with a discovered physics model, for sample-efficient control.', h: 'predictive-control.html#map-td' }
+    '10.1016/j.cma.2022.115783': { n: 'Wavelet neural operator', l: 'Learns PDE parameter-to-solution maps with wavelets.', h: 'neural-operators.html#wavelet-neural-operator-wno' },
+    '10.1016/j.cpc.2025.109882': { n: 'Neural combinatorial WNO', l: 'A foundation model for many PDEs, without forgetting.', h: 'neural-operators.html#neural-combinatorial-wno-ncwno' },
+    '10.1016/j.cmpb.2023.107436': { n: 'WNO elastography', l: 'Locates and quantifies tumors from tissue displacement.', h: 'neural-operators.html#elastography' },
+    '10.1016/j.ymssp.2022.109939': { n: 'Stochastic systems discovery', l: 'Finds drift and diffusion of stochastic systems from noisy data.', h: 'discovering-physics.html#stochastic-systems-discovery' },
+    '10.1016/j.ymssp.2024.111737': { n: 'Bayesian Lagrangian discovery', l: 'Discovers a Lagrangian from data, with uncertainty.', h: 'discovering-physics.html#lagrangian-discovery' },
+    '10.1016/j.ymssp.2026.114226': { n: 'MAP-TD', l: 'Sample-efficient control, planning with a discovered model.', h: 'predictive-control.html#map-td' }
   };
   function tile(p, k) {
     const t = TILES[k] || {}, th = (window.THUMBS || {})[k];
     const img = th ? '<img src="' + th.s + '" alt="' + esc('Concept figure: ' + p.ti) + '" loading="lazy" decoding="async">' : '';
     const code = p.c.slice(0, 1).map(function (r) { return '<a class="chip chip-code" href="https://github.com/' + (r.indexOf('/') < 0 ? 'TapasTripura/' : '') + r + '" target="_blank" rel="noopener" title="Open the code on GitHub">' + GH + '<span class="k">Code</span></a>'; }).join('');
     const doi = p.d ? '<a class="chip chip-doi" href="https://doi.org/' + p.d + '" target="_blank" rel="noopener" title="Open the paper (DOI ' + esc(p.d) + ')"><span class="k">DOI</span></a>' : '';
-    return '<li class="ftile"><article class="fcard"><div class="fimg">' + img + '</div><div class="fbody"><span class="fmeta">' + esc(abbr(p) + ' · ' + p.y) + '</span><h3 class="fname"><a class="fstretch" href="' + (t.h || 'publications.html') + '">' + esc(t.n || p.ti) + '</a></h3><p class="fline">' + esc(t.l || '') + '</p><p class="ftitle" title="' + esc(p.ti) + '">' + esc(p.ti) + '</p><span class="ext">' + code + doi + '</span></div></article></li>';
+    return '<li class="ftile"><article class="fcard"><div class="fimg">' + img + '</div><div class="fbody"><span class="fmeta">' + esc(abbr(p) + ' · ' + p.y) + '</span><h3 class="fname"><a class="fstretch" title="' + esc(p.ti) + '" href="' + (t.h || 'publications.html') + '">' + esc(t.n || p.ti) + '</a></h3><p class="fline">' + esc(t.l || '') + '</p><span class="ext">' + code + doi + '</span></div></article></li>';
   }
 
   const featLists = [].slice.call(document.querySelectorAll('[data-dois], #featured-list'));

@@ -533,3 +533,20 @@ table.data.wrap-head td { padding-left: 6px; padding-right: 6px; }
 
 #featured .body { max-width: none; }
 .fline { margin-top: 2px; }
+
+/* Home tiles: compact, four per row */
+.ftiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 18px; }
+@media (max-width: 1100px) { .ftiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .ftiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ftiles { grid-template-columns: minmax(0, 1fr); } }
+.fimg { aspect-ratio: 16 / 9; padding: 6px; }
+.fbody { gap: 4px; padding: 11px 13px 13px; }
+.fname { font-size: 1.08rem; }
+.fline { font-size: 0.88rem; line-height: 1.42; }
+.fbody .ext { padding-top: 8px; gap: 6px; }
+.fbody .chip { padding: 2px 9px; font-size: 0.72rem; }
+@media (hover: hover) { .ftile:hover .fcard { transform: translate(-6px, -6px); } }
+.ftile:focus-within .fcard { transform: translate(-6px, -6px); }
+.fimg { position: relative; padding: 0; overflow: hidden; }
+.fimg img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); max-width: none; max-height: none; object-fit: contain; }
+.feat-more { margin-top: 18px; }

@@ -501,3 +501,35 @@ table.data.wrap-head td { padding-left: 6px; padding-right: 6px; }
 .actions .btn.doc:hover, .actions .btn.doc:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--ink) 35%, transparent); }
 .actions .btn.doc:hover .go, .actions .btn.doc:focus-visible .go { transform: translate(2px, -2px); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .actions .btn.doc, .actions .btn.doc .go { transition: none; } .actions .btn.doc:hover, .actions .btn.doc:focus-visible { transform: none; } }
+
+/* Home: featured work tiles */
+.ftiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 24px; }
+@media (max-width: 980px) { .ftiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ftiles { grid-template-columns: minmax(0, 1fr); } }
+.pubs .ftile { position: relative; display: flex; margin: 0; padding: 0; border: 0; }
+.ftile::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: color-mix(in srgb, var(--muted) 30%, var(--paper)); box-shadow: 0 0 8px 2px color-mix(in srgb, var(--muted) 30%, var(--paper)); filter: blur(1.5px); opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.fcard { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: transform .6s cubic-bezier(.22,.7,.2,1), box-shadow .6s cubic-bezier(.22,.7,.2,1), border-color .4s ease; }
+.fimg { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+.fimg img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.fbody { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.fmeta { font-family: var(--sans); font-size: 0.6875rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--teal); }
+.fname { margin: 0; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.2; color: var(--head); }
+.fname a { color: inherit; text-decoration: none; }
+.fstretch::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 12px; }
+.fline { margin: 0; font-size: 0.96rem; line-height: 1.5; }
+.ftitle { margin: 0; font-family: var(--sans); font-size: 0.78rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fbody .ext { position: relative; z-index: 2; margin-top: auto; padding-top: 10px; }
+.ftile:focus-within::before { opacity: 1; }
+.ftile:focus-within .fcard { transform: translate(-8px, -8px); border-color: var(--teal); box-shadow: 0 2px 4px rgba(17,32,61,.06), 0 12px 24px -6px rgba(17,32,61,.18), 0 30px 50px -16px rgba(179,27,27,.22); }
+@media (hover: hover) { .ftile:hover::before { opacity: 1; } .ftile:hover .fcard { transform: translate(-8px, -8px); border-color: var(--teal); box-shadow: 0 2px 4px rgba(17,32,61,.06), 0 12px 24px -6px rgba(17,32,61,.18), 0 30px 50px -16px rgba(179,27,27,.22); } }
+:root[data-theme~="dark"] .ftile:hover .fcard, :root[data-theme~="dark"] .ftile:focus-within .fcard { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 28px -6px rgba(0,0,0,.55), 0 30px 54px -16px rgba(238,107,102,.28); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme~="light"]) .ftile:hover .fcard, :root:not([data-theme~="light"]) .ftile:focus-within .fcard { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 28px -6px rgba(0,0,0,.55), 0 30px 54px -16px rgba(238,107,102,.28); } }
+@media (prefers-reduced-motion: reduce) { .fcard { transition: border-color .2s ease, box-shadow .2s ease; } .ftile:hover .fcard, .ftile:focus-within .fcard { transform: none; } }
+
+#featured { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+#featured > h2 { position: static; }
+.pubs .fname { margin: 0; padding: 0; border: 0; }
+.pubs .fbody .fmeta { margin: 0; }
+
+#featured .body { max-width: none; }
+.fline { margin-top: 2px; }

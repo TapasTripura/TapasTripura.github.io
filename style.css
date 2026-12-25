@@ -482,3 +482,10 @@ table.data.wrap-head td { padding-left: 6px; padding-right: 6px; }
 
 /* Thrust tiles: one common shape (the drawing is centred inside) */
 .thrust-art svg { aspect-ratio: 200 / 352; }
+
+/* Current role: the timeline dot pulses */
+.timeline li.current::before { background: var(--teal); animation: dot-blink 1.8s ease-in-out infinite; }
+.timeline li.current::after { content: ""; position: absolute; left: -32px; top: 9px; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--teal); pointer-events: none; animation: dot-ring 1.8s ease-out infinite; }
+@keyframes dot-blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes dot-ring { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .timeline li.current::before { animation: none; } .timeline li.current::after { display: none; } }
